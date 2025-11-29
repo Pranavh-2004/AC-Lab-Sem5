@@ -1,0 +1,21 @@
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+prompt = no
+
+[req_distinguished_name]
+C = IN
+ST = Karnataka
+L = Bangalore
+O = PES University
+OU = G
+CN = SAN-Server-Pranav
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = server.pesu.com
+DNS.2 = bank32.com
+IP.1 = 10.9.0.43
+IP.2 = 127.0.0.1

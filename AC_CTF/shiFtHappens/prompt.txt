@@ -1,0 +1,6 @@
+shiFtHappens
+100
+A tired intern was asked to type out something classified, before logging out. Unfortunately, after spending hours on the terminal, the message left behind looked off. The words weren't wrong just misplaced somehow. Can you help the supervisor recover the original message?
+
+Hint (Cost: 0 points)
+Sometimes, your keyboard knows what you do not.

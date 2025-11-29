@@ -1,0 +1,2 @@
+Cryptography is the art of writing or solving codes.
+It has been used for centuries to protect secrets in war, diplomacy, and private communication.

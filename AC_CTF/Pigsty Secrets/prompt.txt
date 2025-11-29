@@ -1,0 +1,6 @@
+Pigsty Secrets
+100
+A message has been discovered, filled with strange lines and dots no letters, no words, just symbols. It seems the sender didn’t use a language, but a pattern. Can you decode this
+
+1 (Cost: 0 points)
+🐷🖊️

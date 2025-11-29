@@ -1,0 +1,101 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.log
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Compiled C Programs
+*.o
+*.out
+Lab6/task1
+Lab6/task2
+Lab6/task3
+Lab6/task4
+Lab6/task5
+Lab6/task5b
+Lab6/task6
+Lab6/task7
+
+Lab5/task1
+
+Lab4/task1
+Lab4/task2
+
+# OpenSSL Generated Files
+*.key
+*.crt
+*.csr
+*.srl
+*.p12
+*.pfx
+demoCA/
+*-certs/
+*.attr
+*.old
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Temporary Files
+*.tmp
+*.temp
+*_temp.txt
+*.bak
+*.swp
+
+# Output Files
+output/
+results/
+*.dat
+
+# Sensitive Information
+secrets/
+passwords.txt
+private/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large files
+**/seed-server.tar
+*.tar

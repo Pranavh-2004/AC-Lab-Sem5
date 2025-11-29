@@ -1,0 +1,11 @@
+Alphabet Roulette
+100
+A clean image, yet, it looks like someone spun the alphabet wheel before sending it. Can you steady it and read what was once plain?
+
+NOTE: If you notice a stray '%' at the end of your decoded output, don't panic that is your shell being dramatic, the real message ends before it.
+
+View Hint: Hint
+If you tried spinning straight away, you would have found only noise. The wheel isn't meant to be turned until the disguise is peeled away(do this twice).
+
+ challenge.png
+ challenge.txt

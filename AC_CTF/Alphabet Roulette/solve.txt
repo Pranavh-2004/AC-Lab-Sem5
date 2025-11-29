@@ -1,0 +1,1 @@
+exiftool on the png. Get the base64 string and decode. decode once again. now use a shift cipher to solve. i bruteforced caesar.. it was a rot13 shift

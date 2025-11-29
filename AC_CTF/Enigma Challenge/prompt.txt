@@ -1,0 +1,43 @@
+Enigma Challenge
+100
+Intercepted Naval Dispatch — Atlantic, October 1940
+Filed under: SIGNALS / CONFIDENTIAL — recovered from static, redacted.
+Transcription follows; operator notes and margin scrawlings left intact.
+
+They found the device under a battered oilcloth in the captain’s cabin, wrapped in a cloth that smelled faintly of engine oil and tobacco. It looked like a small typewriter crossed with a music box — three drums of brass and steel mounted in line, their faces etched with Roman numerals: I, II, III.
+The petty officer who discovered it jotted the numerals in his log as if they were serial codes, but the radioman beside him paled. He had seen one before, in Kiel.
+
+On the inside of the lid was a small circular plate, polished like a mirror, stamped with the letter B. Someone had carved around it in pencil:
+
+“The mirror returns what is sent.”
+
+A pouch of short cables sat beside the device, each with small plugs tagged Alpha–Bravo, Charlie–Delta, Echo–Foxtrot, Golf–Hotel.
+The instructions scrawled beneath read:
+
+“Connect the pairs before transmission. Always in pairs. Never leave a clip free.”
+
+Pinned underneath was a maintenance memo:
+
+“Align the drums from left to right as marked. Mirror plate B must face the operator. Verify pairs before encoding.”
+
+In faint graphite at the bottom of the memo, likely by the signal clerk’s hand, was added:
+
+“Drums aligned I–II–III. Starting positions: 1·1·1 — Machine at rest.”
+
+Someone had drawn three circles and connected them with a pencil line.
+A different hand had written across the top margin:
+
+“The old German encoder. Three drums, a reflector, and a board of paired letters.”
+
+Another note from the signal clerk reads:
+
+“All text in capitals. Machine at rest.”
+
+Intercepted Ciphertext : FQHKGYZIKTCATENZROFYHICJ
+View Hint: 1
+The device was used heavily during the Second World War to encode naval communications.
+View Hint: 2
+The starting positions of the drums are A · A · A.
+
+View Hint: 3
+Once thought unbreakable, it took a team of mathematicians and codebreakers to decipher it.

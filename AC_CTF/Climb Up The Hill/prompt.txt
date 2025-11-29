@@ -1,0 +1,8 @@
+Climb Up The Hill
+100
+Two grids of numbers were intercepted - climb the hill, invert the numbers and reveal the hidden message.
+
+Note: while converting use 0-based indexing
+
+ Ciphertext.png
+ Key.png

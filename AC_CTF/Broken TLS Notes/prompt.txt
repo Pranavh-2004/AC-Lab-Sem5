@@ -1,0 +1,5 @@
+Broken TLS Notes
+100
+Inside the certificate's extensions someone left a hint hidden as encoded bytes. Use dCode's X.509 parser to extract the X-Hint value and decode it (Hex or Base64) to reveal the flag.
+
+ certificate.pem

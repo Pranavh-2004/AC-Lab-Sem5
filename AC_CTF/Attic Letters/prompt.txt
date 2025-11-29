@@ -1,0 +1,8 @@
+Attic Letters
+100
+A journal contains text encrypted with a Vigenère cipher. The key is a common English word. Use dCode's Vigenère auto-decoder and dictionary options to recover the plaintext and the key.
+
+Unlock Hint for 0 points
+Key is the way to success.
+
+ vigenere_cipher.txt

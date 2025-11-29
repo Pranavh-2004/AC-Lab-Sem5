@@ -1,0 +1,8 @@
+Zip Of Lies
+100
+Sometimes files and their types are not as they seem, what you opened might be a container pretending to be something else.
+
+Hint (Cost: 0 points)
+Find other ways to get information from the PNG file.
+
+ challenge.zip

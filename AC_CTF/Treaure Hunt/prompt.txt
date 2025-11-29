@@ -1,0 +1,12 @@
+Treaure Hunt
+100
+Rumor says the map is encrypted in a certificate request — a parchment signed by a forgotten captain of the digital seas. The old sailors whisper that his name, not his gold, marks where the treasure lies.
+
+They say the scroll bears a secret etched into its very name — a mark the captain left when he asked the great authority of the net to certify his voyage. No cipher nor key will reveal it; only by reading how the captain introduced himself can one uncover the hidden bounty.
+
+The map’s words may look ordinary, but every line in the request tells a story — the country he sailed from, the crew he served, and the name he carried into legend. Find that name, and the treasure shall be yours.
+
+View Hint: Hint
+The captain signed his map not with ink, but with identity — seek the place where introductions are made, and you’ll find the flag written plain.
+
+ cert.csr_tokeneyJ1c2VyX2lkIjozNTgsInRlYW1faWQiOm51bGwsImZpbGVfaWQiOjEzN30.Zxyn.CQTxcmrINpYFqrNu9fJ5JXF4YdY

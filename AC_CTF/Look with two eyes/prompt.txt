@@ -1,0 +1,14 @@
+Look with two eyes
+100
+You’ve intercepted strange images. They look like random noise, but together, they might hold a secret.
+
+Can you reveal the hidden message?
+
+View Hint: Hint
+Not all images add value together.
+
+ up.png
+ right.png
+ message.py
+ left.png
+ down.png

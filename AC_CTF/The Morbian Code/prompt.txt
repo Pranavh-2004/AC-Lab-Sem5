@@ -1,0 +1,4 @@
+The Morbian Code
+100
+A seized laptop yielded a single open tab: a sparse HTML page containing a buried block of numbers. The file looks like a deliberate dead drop—visible to the curious, hidden from the casual viewer. You need to decrypt that message before whoever sent it makes their next move.
+

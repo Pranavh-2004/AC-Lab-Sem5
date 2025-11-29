@@ -1,0 +1,1676 @@
+﻿Welcome to
+PES University
+
+Ring Road Campus, Bengaluru
+
+
+
+Applied Cryptography
+UE23CS342AA4 
+
+Prof. Prasad Honnavalli, Dr. Shruti Jadon
+ Dr. Geetha Dayalan, Dr. Gauri S Rapate
+
+Lecture 52
+
+
+
+Emergency Exit Assembly Point Washroom
+
+No Chatting Phones on silent No Sleeping
+
+UE23CS342AA4 - Applied Cryptography  3
+
+
+
+Disclaimer
+☞ This presentation is purely educational.
+☞ The views expressed by the presenter is not representation of 
+
+any organization. 
+☞ The views are based on professional experience of the 
+
+presenter and no liability is accepted by the 
+presenter in the event of any potential 
+or perceived losses resulting from 
+this presentation.
+
+UE23CS342AA4 - Applied Cryptography  4
+
+
+
+A Note on Security
+
+☞ In this course, you will be exposed to information about security problems 
+and vulnerabilities with computing systems and networks. 
+
+☞ To be clear, you are not to use this or any other similar information to test 
+the security of, break into, compromise, or otherwise attack, any system or 
+network without the express consent of the owner.
+
+☞ In particular, you will comply with all my instructions when doing the labs. 
+➢My instructions are in consonance with applicable laws of India and PES 
+
+University policies.
+➢ If in any doubt, please consult your professor!
+
+☞ Any violation is at YOUR RISK! 
+And may result in severe consequences.
+
+UE23CS342AA4 - Applied Cryptography  5
+
+
+
+Colonial Pipeline Case Study
+- Misuse of Cryptography - Ransomware
+- Handling Cyber Crisis
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  6
+
+
+
+The case
+
+“How can a 
+single compromised password 
+
+shut down fuel supply 
+to 45% of the US East Coast?”
+
+UE23CS342AA4 - Applied Cryptography  7
+
+
+
+The case
+☞ Issues relating to cybersecurity raised by the Colonial Pipeline 
+
+ransomware attack are not unique: 
+➢ But the scope and publicity of the attack makes it stand out. 
+
+☞ The case explores the intersection of technical and managerial 
+aspects of cybersecurity issues with added focus on 
+Ransomware payment and response to a highly publicized event 
+impacting the public at large. 
+
+UE23CS342AA4 - Applied Cryptography  8
+
+
+
+Ho D
+w o
+
+ t  
+o n
+
+d  c o
+h t
+
+e a  
+s e
+i n d
+gn ge it
+
+ the 
+
+What do you think was the 
+most critical failure in the 
+Colonial Pipeline attack?
+
+The Slido app must be installed on every computer you’re presenting from
+9
+
+
+
+Objectives
+Refresh how data encryption works
+
+What happened? 
+• Understand how adversaries use this for malicious purposes
+• Such as Ransomware and Data Destruction
+• Denial of Service
+
+Why Colonial shut down pipeline operations even though the ransomware affected only billing/IT systems.
+• Understand the motivation for attacks - Financial or State Actors?
+
+Understand how to detect and how to defend against attacks using Data  Encryption.
+
+How to build Cyber resilience
+• The economic and societal impact (fuel shortages, panic buying).
+• The broader implications for national security.
+
+UE23CS342AA4 - Applied Cryptography  10
+
+
+
+Outcomes
+☞ Apply MITRE ATT&CK framework i.e. the Tactics, Techniques and 
+
+Common Knowledge to  analyse the Ransomware attacks
+☞ Analyze the critical and central role of Cryptography and 
+
+misuse/dual use of legitimate system calls to avoid detection by 
+Malicious actors
+
+☞ Prepare organizations to respond to Cyber Incidents
+➢ Apply the NIST Framework, CIS Controls and GRC
+
+☞ Understand the Role of stakeholder and senior leadership in 
+dealing with Ransomware attacks
+
+UE23CS342AA4 - Applied Cryptography  11
+
+
+
+What is relationship of Ransomware and Cybersecurity?
+
+☞ What is Cryptography?
+☞ What is relation of Ransomware and Cryptography?
+☞ How does Encryption facilitate ransomware?
+☞ Why is access to “the key” so critical?
+
+UE23CS342AA4 - Applied Cryptography  12
+
+
+
+Data Encryption
+
+Symmetric encryption: 
+☞ Symmetric encryption algorithms use the same key for encryption and decryption 
+
+processes. 
+☞ This key is also known as the secret key. 
+☞ AES, Blowfish, ChaCha20, DES, 3DES, and Salsa20 are some popular examples of 
+
+symmetric algorithms. 
+
+Asymmetric encryption: 
+☞ Asymmetric encryption algorithms use a key pair called public and private keys for 
+
+encryption and decryption, respectively. 
+☞ These algorithms are also known as public key encryption. RSA, ECDH, and ECDSA are 
+
+popular asymmetric encryption algorithms. 
+
+UE23CS342AA4 - Applied Cryptography  13
+
+
+
+Data Encryption
+☞ Symmetric encryption is best suited for bulk encryption because it is substantially 
+
+faster than asymmetric encryption. 
+➢ Also, the file size after encryption is smaller when symmetric encryption is used. 
+➢ In order to efficiently carry out ransomware attacks, threat actors will often utilize 
+
+symmetric encryption, which allows for faster encryption and exfiltration of the 
+victim's files. 
+
+➢ Although symmetric encryption is faster and more efficient, it has a limitation. 
+☞ Key distribution problem: 
+
+➢ The encryption key is the only thing that ensures privacy in symmetric encryption, 
+and the secrecy of the encryption key is paramount for the confidentiality of the 
+encrypted data. 
+
+➢ If the encryption key is revealed to a third party while in transit or on disk, 
+encrypted files can be decrypted easily. Therefore, distributing the encryption key 
+is a challenge that ransomware operators need to overcome. 
+
+UE23CS342AA4 - Applied Cryptography  14
+
+
+
+Data Encryption
+
+☞ Adversaries utilize advanced encryption algorithms to render 
+their victim's data useless. 
+
+☞ In ransomware attacks, adversaries hold the decryption key for 
+ransom with the hopes of financial gain. 
+
+☞ The pattern in the infamous ransomware attacks shows that 
+adversaries use multiple encryption algorithms for speed, 
+security, and efficiency. 
+
+UE23CS342AA4 - Applied Cryptography  15
+
+
+
+About Colonial Pipeline
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  16
+
+
+
+About - Colonial Pipeline
+Colonial Pipeline 5,500 mi (8,850 KM)
+A little more than half (51%) of the world’s total oil and gas pipelines by 
+length are in the Americas and the Colonial Pipeline is the longest in the 
+world.
+
+☞ Colonial transports various grades of gasoline, diesel fuel, home 
+heating oil, jet fuel, and fuels
+
+☞ Colonial transports approximately 45 percent of all fuel consumed on 
+the East Coast, 
+
+☞ Provides refined products to more than 50 million Americans. 
+☞ Supplies fuels for the U.S. military through a pipeline system.
+
+UE23CS342AA4 - Applied Cryptography  17
+
+
+
+Colonial Pipeline
+
+18
+
+
+
+The Colonial pipeline consists of 4 main lines and a number of branch lines.
+
+☞ Line 1 - A 40 inch line moving 1.5 million barrels/day of gasoline from Houston to 
+Greensboro, NC
+
+☞ Line 2 - A 36 inch line moving 1.2 million barrels/day of middle distillates (diesel, 
+heating oil, jet fuel) from Houston to Greensboro, NC
+
+☞ Line 3 - An 885 thousand barrels/day line moving all products (gasoline, diesel, 
+heating oil, jet fuel) from Greensboro, NC to Linden, NJ
+
+☞ Line 4 - A 32 inch line moving 700 thousand barrels/day from Greensboro, NC to 
+Baltimore
+
+☞ Major spurs off the main lines include:
+• Atlanta to Southern Georgia
+• Atlanta to Tennessee (Chattanooga, Nashville, Knoxville)
+• Greensboro to Raleigh/Durham, NC
+• Mitchell (central Virginia) to Richmond, Norfolk, and Roanoke
+
+UE23CS342AA4 - Applied Cryptography  19
+
+
+
+The Colonial pipeline consists of 4 main lines and a number of branch lines.
+
+☞ Colonial connects to a number of other pipelines that move product on 
+through the Northeast, including:
+• Laurel pipeline (Buckeye) - Connects in Philadelphia and moves product west through 
+
+Pennsylvania to Pittsburgh
+• IHT - Connects in Linden and moves product across the surrounding New York and New 
+
+Jersey area
+• Long Island pipeline (Buckeye) - Connects in Linden and moves product across Long Island
+• Buckeye East System - Connects in Linden and moves product west to Eastern Pennsylvania, 
+
+where there is a connection to the Laurel pipeline and lines moving north into Northeastern 
+Pennsylvania and upstate New York
+
+UE23CS342AA4 - Applied Cryptography  20
+
+
+
+The Colonial pipeline consists of 4 main lines and a number of branch lines.
+
+☞ Colonial batches can be either fungible between shippers (with standard 
+specifications set by Colonial) or segregated for a specific shipper.
+
+☞ Lines 1 and 2 have a minimum batch size of 75 thousand barrels, while lines 3 and 4 
+have a minimum of 25 thousand barrels.
+
+☞ Colonial schedules batches in 5-day cycles (72 each year). The mix of products and 
+grades in each cycle will vary with changes in market demand.
+
+☞ The pipeline is frequently operating at capacity requiring Colonial to allocate space to 
+shippers. Allocated volumes for shippers with an established history (regular 
+shippers) are based on historical shipped volumes. 
+
+☞ 5% of space is allocated to all new shippers (without necessary shipping history to be 
+regular shippers), which is then assigned to individual shippers by lottery. There is an 
+active market for trading shipping space on the line.
+
+UE23CS342AA4 - Applied Cryptography  21
+
+
+
+A Timeline of the Colonial Pipeline Attack 
+☞ May 6, 2021:  Malicious actors launch an attack, stealing 100GB data, locking computers, and 
+
+    requesting a ransom. 
+
+☞ May 7, 2021:  Colonial Pipeline pays the ransom. 
+
+☞ May 8, 2021:  Colonial Pipeline publicly announces attack, then shuts off servers and some pipelines. 
+
+☞ May 9, 2021:  Colonial Pipeline makes a 2nd public announcement, discussing its system restart plans. 
+
+☞ May 10, 2021: The FBI confirms DarkSide ransomware caused the attack, and Colonial Pipeline 
+      releases two more statements around its restoration process. 
+
+☞ May 11, 2021: Federal agencies release an advisory describing DarkSide ransomware and mitigation 
+    strategies while Colonial Pipelines releases a statement around fuel shipping. 
+
+☞ May 12, 2021: Colonial Pipeline restores operations and announces fuel delivery timelines, amidst 
+    people “panic buying” gasoline. 
+
+UE23CS342AA4 - Applied Cryptography  22
+
+
+
+Colonial Pipeline
+Analysis
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  23
+
+
+
+How did Colonial handle the crisis?
+☞ What is the crisis?
+☞ How was the incident detected?
+☞ Who was the first responder?
+☞ Did Colonial have an incident response playbook?
+☞ Was the playbook effective in the actual incident?
+☞ How and who made the decision to escalate?
+
+UE23CS342AA4 - Applied Cryptography  24
+
+
+
+Some Questions - Teams
+☞ How did Colonial organize the response team?
+☞ Constitution of IR team
+
+➢ IR Playbook?
+➢ Who are the members?
+➢ What role does each member play?
+
+☞ What factors are considered in team composition?
+☞ Where and how did Colonial response team get together? In 
+
+person or virtual?
+☞ When you primary Business / IT systems are down, how do you 
+
+communicate with various stakeholders?
+
+UE23CS342AA4 - Applied Cryptography  26
+
+
+
+Response during the Cyber Incident 
+☞ Containment
+☞ Assessment and Analysis
+☞ Backup and Recovery
+☞ Should we pay the Ransom?
+☞ Inform Law Enforcement/Govt agencies
+☞ Communicate with Stakeholders
+☞ Review and Improve
+
+UE23CS342AA4 - Applied Cryptography  28
+
+
+
+Was Colonial crisis communication practices appropriate?
+
+☞ Identify key stakeholders
+☞ Assess the situation
+☞ Develop a clear and concise message
+☞ Communicate promptly and regularly
+☞ Be transparent
+☞ Be prepared for Media Questions
+☞ Consider use of outside resources
+
+UE23CS342AA4 - Applied Cryptography  30
+
+
+
+How should organizations prevent and prepare for Cyber 
+attacks?
+☞ Backup regularly and validate
+☞ Keep software and systems updated
+☞ Train Employees
+☞ Implement End point protection
+☞ Use Network Segmentation
+☞ Conduct Cyber attack simulations
+☞ Have a validated Response Plan
+☞ Consider Cybersecurity Insurance
+
+UE23CS342AA4 - Applied Cryptography  31
+
+
+
+What was the executives’ role during the attack?
+☞ Coordination and communication
+☞ Decision Making
+☞ Resource Allocation
+☞ Post attack assessment and improvement
+
+UE23CS342AA4 - Applied Cryptography  32
+
+
+
+Ho D
+w o
+
+ t  
+o n
+
+d  c o
+h t
+
+e a  
+s e
+i n d
+gn ge it
+
+ the
+
+Do you believe Colonial  
+
+Pipeline made the right 
+decision by paying the 
+ransom?
+
+The Slido app must be installed on every computer you’re presenting from
+33
+
+
+
+Do you agree with Colonial’s decision to pay ransom?
+☞ Pros
+➢ Quick Resolution
+➢ Access to Decryption keys
+➢ Price of NOT paying may be higher
+➢ Sharing of vulnerability
+
+☞ Cons
+➢ No guarantee of receiving decryption keys
+➢ No guarantee of protection of sensitive information
+➢ Slow decryption process/time
+➢ Encourages further attacks
+➢ Legal Implications
+
+UE23CS342AA4 - Applied Cryptography  34
+
+
+
+GRC - 
+Governance, Risk/Regulatory and Compliance
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  36
+
+
+
+Importance of CIS Controls (Critical Security Controls)
+The Colonial attack is an excellent example to show how basic cybersecurity hygiene 
+failures can cause catastrophic national-level consequences.
+
+Relevant CIS Controls that failed at Colonial
+
+☞ CIS Control 1 — Inventory and Control of Enterprise Assets
+➢ Colonial lacked proper oversight of remote-access systems.
+➢ The VPN account used in the attack was linked to a previously decommissioned system but 
+
+the credentials still worked.
+
+☞ CIS Control 4 — Secure Configuration of Enterprise Assets and Software
+➢ Poor configuration allowed remote VPN access without Multi-Factor Authentication (MFA).
+➢ Students can see how “default” security settings become national risks.
+
+UE23CS342AA4 - Applied Cryptography  37
+
+
+
+Importance of CIS Controls (Critical Security Controls)
+
+☞ CIS Control 5 — Account Management
+➢ An orphaned account (active credentials for an inactive user/system) was exploited.
+➢ Lack of periodic credential audits.
+
+☞ CIS Control 6 — Access Control Management
+➢ Excessive access allowed attackers to move across IT systems after logging in.
+➢ Insider-style access was possible without verification.
+
+☞ CIS Control 8 — Audit Log Management
+➢ Colonial lacked the monitoring visibility to detect lateral movement.
+➢ Logs were incomplete, making digital forensics difficult.
+
+☞ CIS Control 12 — Network Infrastructure Management
+➢ IT and OT networks were poorly segmented.
+➢ Lack of proper firewall/DMZ separation created fear that ransomware could spread to OT.
+
+UE23CS342AA4 - Applied Cryptography  38
+
+
+
+Importance of CIS Controls (Critical Security Controls)
+
+“Colonial Pipeline shows that CIS Controls are not 
+abstract. They prevent real-world disasters”.
+
+The attack succeeded because
+“very basic controls were missing.”
+
+UE23CS342AA4 - Applied Cryptography  39
+
+
+
+Importance of NIST Cybersecurity Framework (NIST CSF)
+NIST CSF is structured into five functions:
+
+Identify 
+
+Recover Protect 
+
+Respon Detect 
+d 
+
+UE23CS342AA4 - Applied Cryptography  40
+
+
+
+Identify (ID)
+☞ Colonial did not fully understand:
+
+➢ What remote access accounts existed
+➢ Whether IT and OT systems were properly segregated
+➢ The security posture of their VPN infrastructure
+
+☞ Learning: Without knowing your assets, accounts, and 
+dependencies, you cannot secure them.
+
+UE23CS342AA4 - Applied Cryptography  41
+
+
+
+Protect (PR)
+☞ The biggest CSF failure.
+
+➢ No MFA → PR.AC-7 (Access Control) failed
+➢ Improper network segmentation → PR.AC-5
+➢ Inadequate security hardening → PR.IP-1
+➢ Lack of identity governance → PR.AC-1
+
+Learning: The Protect function is where Colonial failed most 
+clearly, showing how prevention depends on basic controls.
+
+UE23CS342AA4 - Applied Cryptography  42
+
+
+
+Detect (DE)
+☞ Colonial lacked monitoring to detect unusual access or lateral 
+
+movement:
+➢ No effective log management
+➢ OT visibility was extremely poor
+
+☞ Learning: Detection failures forced Colonial to shut the pipeline 
+“blindly” because they couldn’t tell if OT was safe.
+
+UE23CS342AA4 - Applied Cryptography  43
+
+
+
+Respond (RS)
+☞ Colonial did respond quickly, but:
+
+➢ They shut down operations before fully diagnosing the issue
+➢ They decided to pay the ransom due to operational pressure
+
+Learning: Responding under uncertainty is dangerous.
+➢ Incident response needs practice and clear visibility.
+
+UE23CS342AA4 - Applied Cryptography  44
+
+
+
+Recover (RC)
+☞ Recovery was complicated because:
+
+➢ Backups alone were not enough
+➢ Billing systems had to be restored before reopening pipeline
+➢ FBI helped recover a portion of the ransom (~$2.3M)
+
+Learning: Recovery depends on BOTH technical restoration and 
+business continuity (billing → operations → supply chain)
+
+UE23CS342AA4 - Applied Cryptography  45
+
+
+
+Regulatory Impact After the Colonial Attack
+☞ Before 2021, pipeline cybersecurity guidance was voluntary.
+
+Colonial Pipeline changed everything — the U.S. government shifted from 
+voluntary to mandatory regulations
+
+☞ Required pipeline operators to:
+➢ Report cybersecurity incidents to CISA within 12 hours
+➢ Appoint a Cybersecurity Coordinator
+➢ Perform vulnerability assessments
+➢ Network segmentation between IT and OT
+➢ Zero Trust policies
+➢ Incident response and recovery plans
+
+UE23CS342AA4 - Applied Cryptography  46
+
+
+
+One Year on..
+
+UE23CS342AA4 - Applied Cryptography  47
+
+
+
+Impact of the Attack
+☞ US Government declares a regional emergency declaration for 17 states and Washington, 
+
+D.C., to keep fuel supply lines open on May 9
+☞ On May 10, Georgia Governor Brian Kemp declared a 
+
+state of emergency, and temporarily waived 
+collection of the state's taxes on motor fuels (diesel 
+and gasoline).
+
+☞ In response to panic buying in the Southeast, U.S. 
+Transportation Secretary Pete Buttigieg and U.S. 
+Energy Secretary Jennifer Granholm on May 12 both 
+cautioned against gasoline hoarding, reiterating that 
+the United States was undergoing a "supply crunch" 
+rather than a gas shortage.
+
+☞ On May 12, the U.S. Consumer Product Safety Commission advised people to "not 
+fill plastic bags with gasoline" or to use any containers not meant for fuel.
+
+Source: https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack
+
+UE23CS342AA4 - Applied Cryptography  48
+
+
+
+Impact of the Attack
+
+☞ Biden signed Executive Order 14028 on May 12, 
+increasing software security standards for sales to the 
+government, tighten detection and security on existing 
+systems, improve information sharing and training, 
+establish a Cyber Safety Review Board, and improve 
+incident response. 
+
+☞ The United States Department of Justice also convened 
+a cybersecurity task force to increase prosecutions.
+
+☞ The Department of State issued a statement that a 
+$10,000,000 reward would be given out in case of 
+information leading to the arrest of DarkSide members.
+
+Source: https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack
+
+UE23CS342AA4 - Applied Cryptography  49
+
+
+
+Access Blocked !
+
+UE23CS342AA4 - Applied Cryptography  50
+
+
+
+About Darkside
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  51
+
+
+
+How the DarkSide Ransomware Works 
+☞ Stage One 
+
+• Initial compromise - attackers gain access to a device, masquerading as a legitimate 
+user so that they can install the malicious code on the compromised endpoint. 
+Research indicates that cybercriminals do this in three ways: 
+1. Brute force password attack
+
+2. Phishing attacks with malicious links
+3. CVE-2021-20016, a SQL-injection vulnerability against an organization’s Virtual Private   
+
+Network (VPN) infrastructure 
+
+☞ Stage Two 
+• Escalate privileges to gain access to sensitive information. 
+• Finally, they encrypt business-critical processes, request a ransom, show “proof of 
+
+life” over the exfiltrated data, and decrypt everything only after the target pays 
+them. 
+
+UE23CS342AA4 - Applied Cryptography  52
+
+
+
+We are good people, all we want is the money
+
+UE23CS342AA4 - Applied Cryptography  53
+
+
+
+Extortion
+
+UE23CS342AA4 - Applied Cryptography  54
+
+
+
+The Darkside crew believes that the negative impact of having a traded company's name listed on its website would be enough t
+"While other ransomware families previously discussed how to leverage the effect of a publicly disclosed cyber attack on the 
+
+UE"2D3CaS3r4k2SAAid4 e- A pbpeliecdo Cmrypetosgr atphhey   first ransomware variant to make it formal." 55
+
+However, the announcement also serves as an indirect method to threaten hacked companies that not paying the ransom demand co
+
+
+
+About DARKSIDE 
+DARKSIDE ransomware operates as a ransomware-as- a-service (RaaS) wherein profit is shared between its owners 
+and partners, or affiliates, who provide access to organizations and deploy the ransomware. 
+
+UE23CS342AA4 - Applied Cryptography  56
+
+
+
+Extortion
+☞ The Darkside crew believes that the negative impact of having a traded company's name 
+
+listed on its website would be enough to cause its stock price to fall and for a crooked 
+trader to make a profit. 
+
+☞ "DarkSide becomes the first ransomware variant to make it formal." 
+☞ This approach is just the latest in a long list of techniques that ransomware gangs have 
+
+been adding to their extortion arsenals. 
+☞ Other gangs have previously used: 
+
+➢ cold-calls to threaten victims that were preparing to restore data from backups 
+➢ tried making personal threats against the executives responsible for approving the ransom 
+
+payment 
+➢ threatened to notify business partners 
+➢ threatened companies with DDoS attacks 
+➢ threatened companies that they'd notify journalists about their security breaches 
+➢ threatened to notify privacy watchdog agencies about a breach so the company can get fined 
+➢ and even sent emails to a victim's clients, asking the customers to put pressure on the company to 
+
+pay its ransom demand and avoid having the customers' data leaked online 
+
+UE23CS342AA4 - Applied Cryptography  57
+
+
+
+DARKSIDE Ransomware tools
+
+Source Sophos
+
+UE23CS342AA4 - Applied Cryptography  58
+
+
+
+Extortion Ecosystem
+
+Sensitive 
+Info - Price, 
+Billing, IP,
+
+Executive Client 
+Files, Email Contact 
+
+information
+
+Extortion
+M&A Cyber 
+
+Activity Insurance 
+Policy
+
+Stock 
+Exchange, 
+Stock Price
+
+UE23CS342AA4 - Applied Cryptography  59
+
+
+
+Attack Lifecycle – TTP throughout DARKSIDE 
+
+UE23CS342AA4 - Applied Cryptography  60
+
+
+
+Attack Lifecycle 
+
+UE23CS342AA4 - Applied Cryptography  61
+
+
+
+Who won?
+On May 14, DarkSide developers announced that they had lost access to part 
+of their infrastructure, including their blog, payment server, and the CDN•. Once again it has turned out that information security 
+
+issues are relevant to villains, too. The successful 
+(though, it turns out, not that brilliant) operation which 
+involved stealing data, doing encryption and receiving 
+ransom from Colonial Pipeline was not the end of the 
+story.
+
+• All the money, including their own money and “client” 
+funds (apparently, the money of their affiliates) had 
+been moved to an unknown address. They promised to 
+pay compensation to their affiliates by May 23, 2021 
+from a previously made deposit payment and to provide 
+
+Message on the threat actor’s website. all their affiliates with decryption utilities through their 
+“technical support” channel. 
+
+• They also announced that the service and the affiliate 
+This is likely the end of the DarkSide story. program were discontinued.
+If the affiliate program resumes its operation, it will probably be under a different name.
+UE23CS342AA4 - Applied Cryptography  62
+
+
+
+Ransomware Check list – Best Practices
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  63
+
+
+
+Ransomware Response Checklist
+Detection and Analysis
+☞ Determine which systems were impacted, and immediately isolate them.
+☞ Power down devices if you are unable to disconnect them from the network to avoid 
+
+further spread of the ransomware infection.
+☞ Triage impacted systems for restoration and recovery.
+☞ Examine existing organizational detection or prevention systems (e.g., antivirus, EDR, 
+
+IDS, Intrusion Prevention System) and logs.
+☞ Confer with your team to develop and document an initial understanding of what has 
+
+occurred based on initial analysis.
+☞ Initiate threat hunting activities.
+
+UE23CS342AA4 - Applied Cryptography  64
+
+
+
+Ransomware Response Checklist
+Reporting and Notification
+☞ Trigger and initiate your IR playbook
+
+➢ Incidence response plan as per approved playbook
+✑ Identify source and try to contain
+
+➢ Communication plan,
+➢ Inform stakeholders, 
+➢ Engage external resources, 
+➢ Notify agencies – law enforcement, others as necessary
+
+UE23CS342AA4 - Applied Cryptography  65
+
+
+
+Ransomware Response Checklist
+Containment and Eradication
+☞ If no initial mitigation actions appear possible
+
+➢ Take a system image and memory capture of a sample of affected devices (e.g., 
+workstations, servers, virtual servers, and cloud servers).
+
+➢ Consult federal law enforcement, even if mitigation actions are possible, regarding possible 
+decryptors available,
+
+➢ Research trusted guidance
+➢ Identify the systems and accounts involved in the initial breach and contain if feasable
+➢ Conduct extended analysis to identify outside-in and inside-out persistence mechanisms.
+➢ Rebuild systems based on prioritization of critical services
+➢ Issue password resets for all affected systems and address any associated vulnerabilities and 
+
+gaps in security or visibility
+➢ The designated IT or IT security authority declares the ransomware incident over
+
+UE23CS342AA4 - Applied Cryptography  66
+
+
+
+Ransomware Response Checklist
+Recovery and Post Incident Activity
+☞ Reconnect systems and restore data from offline, encrypted backups based 
+
+on a prioritization of critical services.
+➢ Take care not to re-infect clean systems during recovery. 
+➢ For example, if a new Virtual Local Area Network (VLAN) has been created for 
+
+recovery purposes, ensure only clean systems are added.
+☞ Document lessons learned from the incident and associated response 
+
+activities to inform updates to—and refine—organizational policies, plans, 
+and procedures and guide future exercises of the same.
+
+☞ Consider sharing lessons learned and relevant indicators of compromise with 
+your sector ISAC to benefit others within the community.
+
+UE23CS342AA4 - Applied Cryptography  67
+
+
+
+Practices to avoid
+☞ Use of unsupported (or end-of-life) software  is dangerous and 
+
+significantly elevates risk. 
+☞ Use of known/fixed/default passwords and credentials significantly 
+
+elevates risk. 
+☞ The use of single-factor authentication for remote or administrative 
+
+access to systems is dangerous and significantly elevates risk 
+☞ All of the above is especially egregious in technologies accessible 
+
+from the Internet.
+
+UE23CS342AA4 - Applied Cryptography  68
+
+
+
+4 Phases of Cybersecurity Crisis Communications 
+
+Strategic Assurance
+readiness Response Post-incident 
+(planning) (Training) review
+
+UE23CS342AA4 - Applied Cryptography  69
+
+
+
+Assignment Questions
+☞ What is the role of cryptography in this crisis?
+☞ Did Colonial handle the crisis appropriately?
+☞ What did the company do well and what could it have done 
+
+better? What other lessons have you learned from the incident?
+☞ How should organizations manage the ever-increasing threat of 
+
+data breaches?
+☞ Do you agree with Blount’s decision to pay the ransom? 
+☞ In general, should organizations pay ransomware?
+
+UE23CS342AA4 - Applied Cryptography  70
+
+
+
+Thank you!
+
+Follow us
+
+isfcr.pesu www.isfcr.pes.edu ISFCR
+
+
+
+Why did Colonial Pipeline shut down the physical pipeline?
+
+A. The ransomware affected the OT systems
+B. Fuel was contaminated
+C. They couldn’t bill customers and feared ransomware spread
+D. Federal government ordered it
+
+☞ Correct answer: C
+
+UE23CS342AA4 - Applied Cryptography  72
+
+
+
+MITRE ATT&CK
+Adversarial Tactics, Techniques & Common Knowledge
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  73
+
+
+
+MITRE ATT&CK
+
+https://attack.mitre.org/matrices/enterprise/. 
+
+UE23CS342AA4 - Applied Cryptography  74
+
+
+
+The Top 10 Most Prevalent MITRE ATT&CK Techniques Used by Adversaries 
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  75
+
+
+
+The MITRE ATT&CK Framework 
+
+☞ In the life-cycle of their attacks, cyber threat groups use ATT&CK "Techniques" to achieve their goals which are classified 
+as "Tactics" in the framework. 
+
+☞ The MITRE ATT&CK identifies certain malware or tools to execute adversaries' techniques as "Software". 
+☞ As a comprehensive knowledge base, the MITRE ATT&CK framework provides valuable information about each technique 
+
+and how to mitigate with "Mitigation" and "Data Source". 
+UE23CS342AA4 - Applied Cryptography  76
+
+
+
+Top 10 MITRE ATT&CK Techniques 
+
+Highlighting Lateral Movement of Adversaries 
+• The most significant insight from this year's 
+
+report is that attackers are increasingly 
+leveraging malware to perform Lateral 
+Movement. 
+
+• Lateral Movement is a tactic that attackers 
+use to move from one compromised system in 
+a network to another, helping them to further 
+their objectives. 
+
+UE23CS342AA4 - Applied Cryptography  77
+
+
+
+Top 10 MITRE ATT&CK Techniques 
+
+UE23CS342AA4 - Applied Cryptography  78
+
+
+
+Lateral Movement on the Rise: 
+Attackers Utilize New as well as Tried and Tested Techniques 
+☞ Attackers are increasingly using techniques to perform Lateral Movement, a 
+
+tactic to move from one compromised system in a network to another. 
+
+➢ Command and Scripting Interpreter and OS Credential Dumping, are widely used
+
+➢ New techniques are used such as Remote Services, Remote System Discovery
+
+➢ To discover remote systems, execute commands on remote systems, and obtain 
+account credentials. 
+
+UE23CS342AA4 - Applied Cryptography  79
+
+
+
+Abuse of Remote Discovery and Access: 
+Attackers Leverage Windows, Linux, and macOS Built-in Tools 
+☞ Remote System Discovery and Remote Services
+
+➢ These techniques involve abusing built-in tools and protocols in operating 
+systems, such as net, ping, RDP, SSH, and WinRM for malicious purposes. 
+
+➢ This allows attackers to gather information about targets, including Windows, 
+Linux, and macOS systems in a compromised network, and move laterally 
+throughout the network without being detected by security controls. 
+
+➢ This trend indicates that attackers are increasingly utilizing legitimate remote 
+discovery and access tools and services. 
+
+UE23CS342AA4 - Applied Cryptography  80
+
+
+
+Uncovering the Dark Side of Legitimate Tools: 
+Adversaries Are Weaponizing Legitimate Software in Cyberattacks 
+☞ Adversaries prefer using legitimate tools over custom-developed ones.
+
+• This is highlighted by the most common technique, T1059 Command and 
+Scripting Interpreter, which involves the abuse of legitimate interpreters such as 
+PowerShell, AppleScript, and Unix shells to execute arbitrary commands. 
+
+• Other examples of legitimate tools that are commonly abused by adversaries 
+include utilities for OS Credential Dumping, System Information Discovery, 
+Remote Services, WMI, Scheduled Task/Job, and Remote System Discovery. 
+
+UE23CS342AA4 - Applied Cryptography  81
+
+
+
+Ransomware Remains Rife: 
+Data Encryption is a Top Threat 
+☞ Data Encrypted for Impact has maintained its position as the third most 
+
+commonly used technique by adversaries.
+☞ This technique, exhibited by nearly a quarter of all malware analyzed, 
+
+encrypts files and highlights the ongoing threat of ransomware to 
+organizations. 
+
+UE23CS342AA4 - Applied Cryptography  82
+
+
+
+Malware Continues to Evolve Rapidly: 
+The Rise of Multi-faceted Tactics in Cyber Attacks 
+☞ On average, malware uses 11 different TTPs (Tactics, Techniques and 
+
+Procedures). 
+☞ One-third of malware (32%) leverages more than 20 TTPs, and 
+☞ One-tenth of malware employs more than 30 TTPs. 
+☞ Malware developers behind these attacks are highly sophisticated. 
+
+➢ They have likely invested significant resources into researching and 
+developing a wide range of techniques for evading detection and 
+compromising systems. 
+
+UE23CS342AA4 - Applied Cryptography  83
+
+
+
+T1486. Data Encrypted for Impact 
+
+☞ Adversaries utilize advanced encryption algorithms to render their victim's 
+data useless. 
+
+☞ In ransomware attacks, adversaries hold the decryption key for ransom with 
+the hopes of financial gain. 
+
+☞ The pattern in the infamous ransomware attacks shows that adversaries use 
+multiple encryption algorithms for speed, security, and efficiency. 
+
+UE23CS342AA4 - Applied Cryptography  84
+
+
+
+T1486. Data Encrypted for Impact 
+☞ In order to efficiently carry out ransomware attacks, threat actors will often 
+
+utilize symmetric encryption, which allows for faster encryption and 
+exfiltration of the victim's files. 
+
+☞ Although symmetric encryption is faster and more efficient, it has two main 
+limitations: 
+
+☞ Key distribution problem: 
+➢ The encryption key is the only thing that ensures privacy in symmetric encryption, and the 
+
+secrecy of the encryption key is paramount for the confidentiality of the encrypted data. 
+➢ If the encryption key is revealed to a third party while in transit or on disk, encrypted files 
+
+can be decrypted easily. 
+➢ Therefore, distributing the encryption key is a challenge that ransomware operators need to 
+
+overcome. 
+
+UE23CS342AA4 - Applied Cryptography  85
+
+
+
+T1486. Data Encrypted for Impact 
+☞ Key management problem: 
+
+• Using different encryption keys for different encryption operations is a common best 
+practice for symmetric encryption. 
+
+• However, this practice creates a key management problem as the number of encryption 
+keys grows for each encryption operation. 
+
+• For ransomware, threat actors must create different encryption keys for each infected host 
+and keep all the keys secret; otherwise, victims can decrypt all the data using the revealed 
+key. 
+
+☞ Ransomware operators use asymmetric encryption to solve symmetric 
+encryption's key distribution and management problems. 
+• Although slower than its alternative, asymmetric encryption allows ransomware operators 
+
+to leave their public key in the infected hosts without worry since victims cannot decrypt 
+their files without the private key. 
+
+UE23CS342AA4 - Applied Cryptography  86
+
+
+
+T1486. Data Encrypted for Impact 
+☞ In a typical ransomware attack, ransomware payload encrypts files with a 
+
+symmetric encryption algorithm using a secret key. 
+☞ Then, the payload encrypts the secret key with a public key that is custom 
+
+created for the infected host. 
+☞ This combined use of both encryption algorithms is called the hybrid 
+
+encryption approach. 
+☞ It helps ransomware operators to leverage the fast encryption performance 
+
+of symmetric encryption while using the strong security of asymmetric 
+algorithms. 
+
+UE23CS342AA4 - Applied Cryptography  87
+
+
+
+Symmetric encryption: 
+☞ Symmetric encryption algorithms use the same key for encryption and 
+
+decryption processes. This key is also known as the secret key. 
+☞ AES, Blowfish, ChaCha20, DES, 3DES, and Salsa20 are some popular 
+
+examples of symmetric algorithms. 
+☞ Symmetric Encryption – Advantages
+
+➢ Is faster
+➢ Suited for bulk encryption
+➢ Requires less storage space
+
+☞ Symmetric Encryption – Disadvantages
+➢ Key distribution problem
+➢ Key management problem
+
+UE23CS342AA4 - Applied Cryptography  88
+
+
+
+Asymmetric encryption: 
+☞ Asymmetric encryption algorithms use a key pair called public and private 
+
+keys for encryption and decryption, respectively. 
+☞ These algorithms are also known as public key encryption. RSA, ECDH, and 
+
+ECDSA are popular asymmetric encryption algorithms. 
+☞ Asymmetric Encryption – Advantages
+
+➢ Solves Key distribution problem
+➢ Solves Key management problem
+➢ Hence considered to offer higher level of security
+
+☞ Asymmetric Encryption – Disadvantages
+➢ Slower than symmetric encryption
+➢ Requires more storage space
+
+UE23CS342AA4 - Applied Cryptography  89
+
+
+
+Hybrid Encryption
+
+UE23CS342AA4 - Applied Cryptography  90
+
+
+
+Encryption algorithms used by ransomware
+
+Source: CISA Alerts 2022
+
+UE23CS342AA4 - Applied Cryptography  91
+
+
+
+Data Destruction -  wiper malware
+☞ Data destruction attacks aim to render the files useless as quickly as possible
+☞ Adversaries often employ symmetric encryption algorithms to achieve this goal
+☞ Let's take a look at Hermetic Wiper malware as an example. 
+
+• In February of 2022, Russian state sponsored threat actors targeted Ukrainian critical 
+infrastructure with a wiper malware called Hermetic Wiper.  
+
+• This malware makes any infected Windows system in operable by encrypting  
+and corrupting the Master Boot Record.
+
+• After a successful Hermetic Wiper attack, infected systems cannot reboot and  
+are effectively rendered useless.
+
+☞ During its attack, Hermetic Wiper also encrypts any file under user directories 
+and log files to prevent incident response teams from recovering any user data or     
+evidence of the attack.
+
+UE23CS342AA4 - Applied Cryptography  92
+
+
+
+Data Destruction -  wiper malware
+☞ In 2022, the Russian invasion of Ukraine brought attention to the fact that state-
+
+sponsored threat actors also utilize encryption for nefarious purposes, such as 
+destroying victims' data or distracting them from the actual attack. 
+
+☞ This serves as a reminder that encryption is not only prevalent in ransomware 
+attacks but can also be weaponized by state actors. 
+
+☞ In data destruction attacks, adversaries irreversibly encrypt files with keyless 
+encryption techniques and leave their victims without a way to decrypt their 
+files. 
+
+☞ Here are some of the recent wiper malware examples: 
+• RuRansom 
+• WhisperGate 
+• HermeticWiper 
+• MeteorExpress 
+• Exmatter 
+
+UE23CS342AA4 - Applied Cryptography  93
+
+
+
+Security teams can monitor these API functions for 
+ransomware detection
+☞ Built-in Windows APIs allow users to utilize both symmetric and asymmetric 
+
+encryption algorithms such as DES, 3DES, RC2, RC4, and RSA. 
+☞ Adversaries abuse this feature in their data encryption operations. 
+☞ For example, BlueSky and Nefilim abuse Microsoft's Enhanced Cryptographic 
+
+Provider to import cryptographic keys and encrypt data with the following API 
+functions. 
+
+● Initializing and connecting to the cryptographic service provider: CryptAcquireContext 
+● Calculating the hash of the plain text key: CryptCreateHash, CryptHashData 
+● Creating the session key: CryptDeriveKey 
+● Encrypt data: CryptEncrypt 
+● Clear tracks: CryptDestroyHash, CryptDestroyKey, CryptReleaseContext 
+➢Ransomware operators often query unique information to generate a unique identifier for infected hosts. 
+
+Unique identifiers allow them to track infected hosts and encryption/decryption processes. For example, 
+Zeppelin ransomware queries the MachineGUID value from the following registry key, as it is a unique 
+identifier for each Windows host.
+
+☞ Registry: "HKLM\SOFTWARE\Microsoft\Cryptography" Key: "MachineGUID" 
+
+UE23CS342AA4 - Applied Cryptography  94
+
+
+
+The Top 10 Most Prevalent MITRE ATT&CK Techniques Used by Adversaries 
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  95
+
+
+
+UE23CS342AA4 - Applied Cryptography  96
+
+
+
+Top 10 MITRE ATT&CK Techniques 
+
+Highlighting Lateral Movement of Adversaries 
+The most significant insight from this year's report is that attackers are increasingly leveraging malware to perform Lateral
+
+UE23CS342AA4 - Applied Cryptography  97
+
+
+
+☞ Lateral Movement on the Rise: 
+☞ Attackers Utilize New as well as Tried and Tested Techniques 
+☞ Attackers are increasingly using techniques to perform Lateral Movement, a tactic to 
+
+move from one compromised system in a network to another. In addition to 
+Command and Scripting Interpreter and OS Credential Dumping, which are widely 
+prevalent, new techniques such as Remote Services, Remote System Discovery, and 
+WMI are also increasingly being leveraged to discover remote systems, execute 
+commands on remote systems, and obtain account credentials. 
+
+UE23CS342AA4 - Applied Cryptography  98
+
+
+
+☞ Abuse of Remote Discovery and Access: 
+☞ Attackers Leverage Windows, Linux, and macOS Built-in Tools 
+☞ New techniques, Remote System Discovery and Remote Services, also feature in this 
+
+year’s Red Report Top Ten. These techniques involve abusing built-in tools and 
+protocols in operating systems, such as net, ping, RDP, SSH, and WinRM for malicious 
+purposes. This allows attackers to gather information about targets, including 
+Windows, Linux, and macOS systems in a compromised network, and move laterally 
+throughout the network without being detected by security controls. This trend 
+indicates that attackers are increasingly utilizing legitimate remote discovery and 
+access tools and services. 
+
+UE23CS342AA4 - Applied Cryptography  99
+
+
+
+☞ Uncovering the Dark Side of Legitimate Tools: 
+☞ Adversaries Are Weaponizing Legitimate Software in Cyberattacks 
+☞ The Red Report 2023 reveals the extent to which adversaries prefer using legitimate 
+
+tools over custom-developed ones. This is highlighted by the most common 
+technique in the Red Report Top Ten list being, T1059 Command and Scripting 
+Interpreter, which involves the abuse of legitimate interpreters such as PowerShell, 
+AppleScript, and Unix shells to execute arbitrary commands. Other examples of 
+legitimate tools that are commonly abused by adversaries include utilities for OS 
+Credential Dumping, System Information Discovery, Remote Services, WMI, 
+Scheduled Task/Job, and Remote System Discovery. 
+
+UE23CS342AA4 - Applied Cryptography  100
+
+
+
+☞ Ransomware Remains Rife: 
+☞ Data Encryption is a Top Threat 
+☞ Data Encrypted for Impact has maintained its position as the third most commonly 
+
+used technique by adversaries for the second consecutive year. This technique, 
+exhibited by nearly a quarter of all malware analyzed, encrypts files and highlights 
+the ongoing threat of ransomware to organizations. 
+
+UE23CS342AA4 - Applied Cryptography  101
+
+
+
+☞ Malware Continues to Evolve Rapidly: 
+☞ The Rise of Multi-faceted Tactics in Cyber Attacks 
+☞ According to our analysis, on average, malware uses 11 different TTPs (Tactics, 
+
+Techniques and Procedures). One-third of malware (32%) leverages more than 20 
+TTPs, and one-tenth of malware employs more than 30 TTPs. These findings suggest 
+that malware developers behind these attacks are highly sophisticated. They have 
+likely invested significant resources into researching and developing a wide range of 
+techniques for evading detection and compromising systems. 
+
+UE23CS342AA4 - Applied Cryptography  102
+
+
+
+☞ Key management problem: Using different encryption keys for different encryption 
+operations is a common best practice for symmetric encryption. However, this practice 
+creates a key management problem as the number of encryption keys grows for each 
+encryption operation. For ransomware, threat actors must create different encryption 
+keys for each infected host and keep all the keys secret; otherwise, victims can decrypt 
+all the data using the revealed key. 
+
+☞ Ransomware operators use asymmetric encryption to solve symmetric encryption's key 
+distribution and management problems. Although slower than its alternative, asymmetric 
+encryption allows ransomware operators to leave their public key in the infected hosts 
+without worry since victims cannot decrypt their files without the private key. 
+
+☞ In a typical ransomware attack, ransomware payload encrypts files with a symmetric 
+encryption algorithm using a secret key. Then, the payload encrypts the secret key with a 
+public key that is custom created for the infected host. This combined use of both 
+encryption algorithms is called the hybrid encryption approach. It helps ransomware 
+operators to leverage the fast encryption performance of symmetric encryption while 
+using the strong security of asymmetric algorithms. Following table lists encryption 
+algorithms used by ransomware that were mentioned in CISA Alerts in 2022. 
+
+UE23CS342AA4 - Applied Cryptography  103
+
+
+
+recent wiper malware
+☞ In 2022, the Russian invasion of Ukraine brought attention to the fact that state-
+
+sponsored threat actors also utilize encryption for nefarious purposes, such as 
+destroying victims' data or distracting them from the actual attack. This serves as a 
+reminder that encryption is not only prevalent in ransomware attacks, but can also 
+be weaponized by state actors. In data destruction attacks, adversaries irreversibly 
+encrypt files with keyless encryption techniques and leave their victims without a 
+way to decrypt their files. 
+
+Another adversary use case for Data Encrypted f
+☞ Here are some of the recent wiper malware examples: or Impact is data destruction attacks.Cyber thre
+
+• ● at actorsoften employ the data Encrypted for Im
+RuRansom [63] pact technique in their wiper malware. Since th
+
+• ● WhisperGate [64] e aim of data destruction attacks is to render th
+e files useless as quickly as possible,adversaries
+
+• ● HermeticWiper [65] often employ symmetric encryption algorithms.
+Let's take a look at Hermetic Wiper malware as
+
+• ● MeteorExpress [66] an example.In February of 2022,Russian state-
+• ● Exmatter [67] sponsored threatactors targetedUkrainian critic
+
+al infrastructure with a wiper malware called He
+rmeticWiper. This malware makes any infected
+
+UE23CS342AA4 - Applied Cryptography  Windows systeminoperable by encrypting 1a0n4d c
+orrupting the Master Boot Record. After a succe
+
+
+
+1. Built-in Windows APIs allow users to utilize both symmetric and asymmetric encryption algorithms such as DES, 3DES, RC2, RC4, 
+and RSA. Adversaries abuse this feature in their data encryption operations. For example, BlueSky and Nefilim abuse Microsoft's 
+Enhanced Cryptographic Provider to import cryptographic keys and encrypt data with the following API functions [68], [69]. 
+
+• ● Initializing and connecting to the cryptographic service provider: CryptAcquireContext 
+• ● Calculating the hash of the plain text key: CryptCreateHash, CryptHashData 
+• ● Creating the session key: CryptDeriveKey 
+• ● Encrypt data: CryptEncrypt 
+• ● Clear tracks: CryptDestroyHash, CryptDestroyKey, CryptReleaseContext 
+• Ransomware operators often query unique information to generate a unique identifier for infected hosts. Unique 
+
+identifiers allow them to track infected hosts and encryption/decryption processes. For example, Zeppelin ransomware 
+queries the MachineGUID value from the following registry key, as it is a unique identifier for each Windows host [60]. 
+
+☞ Registry: "HKLM\SOFTWARE\Microsoft\Cryptography" Key: "MachineGUID" 
+
+☞ Security teams can monitor these API functions for ransomware 
+detection. 
+
+UE23CS342AA4 - Applied Cryptography  105
+
+
+
+Mandiant Analysis
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  106
+
+
+
+About DARKSIDE 
+
+The origins of these incidents are not monolithic. DARKSIDE ransomware operates as a ransomware
+
+UE23CS342AA4 - Applied Cryptography  107
+
+
+
+DARKSIDE Affiliates 
+
+DARKSIDE RaaS affiliates are required to pass an interview after which they are 
+provided access to an administration panel (Figure 2). Within this panel, affiliates 
+can perform various actions such as creating a ransomware build, specifying 
+content for the DARKSIDE blog, managing victims, and contacting support. 
+Mandiant has identified at least five Russian-speaking actors who may currently, or 
+have previously, been DARKSIDE affiliates. Relevant advertisements associated 
+with a portion of these threat actors have been aimed at finding either initial access 
+providers or actors capable of deploying ransomware on accesses already obtained. 
+Some actors claiming to use DARKSIDE have also allegedly partnered with other 
+RaaS affiliate programs, including BABUK and SODINOKIBI (aka REvil). 
+
+UE23CS342AA4 - Applied Cryptography  108
+
+
+
+Attack Lifecycle 
+
+UE23CS342AA4 - Applied Cryptography  109
+
+
+
+The State of Threat Exposure Management 
+
+UIES2F3CCRS 3E4xe2AcuAt4iv -e A Epdpuliecda tCiorynptography  110
+
+
+
+Threat exposure management programs
+☞ On average security teams can only prevent just over half of all attacks (59%). 
+☞ Detection scores are even lower. 
+☞ Companies are only logging 1 in 3 successful attacks (37%) and 
+☞ Creating alerts for less than 1 in 6 (16%). 
+
+UE23CS342AA4 - Applied Cryptography  111
+
+
+
+State of Industry 
+
+UE23CS342AA4 - Applied Cryptography  112
+
+
+
+Least Prevented MTRE ATT&CK Tactics
+☞ Inability to defend against the impact and 
+
+command and control tactics
+
+☞ Essentially, cybercriminals can cause significant 
+disruption, including but not limited to data 
+destruction, encryption, and manipulation, 
+system downtime, financial loss, and tarnished 
+reputation. 
+• Prevent initial system intrusion as well as 
+
+tighten controls that prevent an intruder from 
+executing actions that could directly impact 
+their business. 
+
+• Preclude malicious actors from 
+communicating with compromised systems to 
+extract data, command malicious software, or 
+control system functions. 
+
+UE23CS342AA4 - Applied Cryptography  113
+
+
+
+Spotlight on Ransomware Attacks 
+
+NetWalker, Maze, and 
+Darkside varieties, 
+
+are infamous for their 
+highprofile attacks. 
+
+UE23CS342AA4 - Applied Cryptography  114
+
+
+
+Spotlight on Software Vulnerabilities 
+
+CVE-2021-30588 (affecting Chrome's JavaScript Engine), 
+CVE-2021-33564 (affecting Linux distributions), 
+CVE-2021-22885 (impacting Ruby on Rails). 
+
+Their continued exploitability underscores the ongoing 
+need for vulnerability managers to prioritize patching 
+them. 
+
+The presence of CVE-2019-9947 and CVE-
+2019-14234, both now 4 years old, 
+highlights the fact that vulnerabilities can 
+pose long-term security risks. 
+
+Timely identification and remediation of 
+vulnerabilities is essential, even in older 
+systems. 
+
+UE23CS342AA4 - Applied Cryptography  115
+
+
+
+Maturity Model
+
+UE23CS342AA4 - Applied Cryptography  116
+
+
+
+UE23CS342AA4 - Applied Cryptography  117
